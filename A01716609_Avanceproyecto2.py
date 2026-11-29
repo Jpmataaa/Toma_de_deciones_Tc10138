@@ -152,7 +152,7 @@ def main():
                         for num, registro in enumerate(registros, start=1):
                             print(f"{num}. {registro}")
                 case 5:
-                    ejectuando = False
+                    ejecutando = False
       
                             
         else:
