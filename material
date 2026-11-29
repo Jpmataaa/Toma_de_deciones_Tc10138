@@ -1,0 +1,37 @@
+import random
+def recursos():
+    lista_recursos = [
+        "Instituto para Prevenir Conductas de Riesgo: 070 / 442-238-7770",
+        "auxiliospsicologicos.municipiodequeretaro.gob.mx, DIF Estatal Querétaro: 442-238-5000",
+        "Consejo Estatal Contra las Adicciones (CECA): 442-212-0408",
+        "Instituto Queretano de las Mujeres: 442-215-3404",
+        "Línea de la Vida: 800-911-2000",
+        "Secretaría de la Juventud (SEJUVE): 442-144-3740",
+    ]
+    return lista_recursos
+
+
+def consejo():
+    consejos = [
+        "El tiempo es un río veloz; espera a que las aguas se calmen 24 horas antes de tomar el timón.",
+        "Aquel que no plasma sus pensamientos en papel, deja sus sueños a la deriva del viento.",
+        "Mira a través del velo del tiempo: ¿qué eco dejará esta elección en 10 minutos, 10 meses y 10 años?",
+        "La montaña más alta no se escala de un salto, sino paso a paso sobre las piedras del presente.",
+        "No te confundas con los susurros de lo urgente; escucha solo la voz de lo verdaderamente importante.",
+        "Abre espacio a lo inesperado; hasta el mapa más antiguo debe dejar margen para las sombras de la duda.",
+        "Antes de iniciar la travesía, define con claridad cuál es el puerto que marcara el final del viaje.",
+        "No entregues todo tu fuego a una sola chispa; prueba la llama en pequeño antes de encender el faro.",
+        "Cuestiona las ilusiones de tu mente; asegúrate de caminar sobre tierra firme y no sobre espejismos.",
+        "Saber cerrar la puerta a lo innecesario es el único modo de proteger la luz de tu destino.",
+        "El búho ve lo que la noche oculta; busca la mirada de una alma neutral para revelar tus puntos ciegos.",
+        "Lo que no se contempla con paciencia y medida, se disuelve en el caos del olvido.",
+        "Crea tus propios rituales; lo que se vuelve constante transforma la energía del esfuerzo en fluidez.",
+        "No intentes gobernar las tormentas del mundo; domina únicamente las velas de tu propia embarcación.",
+        "Toda elección es un sacrificio silencioso; acepta lo que dejas ir para abrazar lo que eliges.",
+        "La gota de agua no rompe la piedra por su fuerza, sino por su constante perseverancia.",
+        "Evita la parálisis del abismo; poner límites a la duda es el primer paso para manifestar la acción.",
+        "Escribe la historia de tus decisiones; el pasado es el libro de sombras que ilumina el futuro.",
+        "El espíritu agotado solo produce espejismos; descansa la mente antes de consultar la encrucijada.",
+        "El camino no es de piedra fija, se moldea con cada paso; adapta tus velas según el viento cambie.",
+    ]
+    return random.choice(consejos)
