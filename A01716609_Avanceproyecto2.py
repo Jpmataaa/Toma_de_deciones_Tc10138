@@ -1,44 +1,22 @@
 import numpy as np
-import matplotlib.pyplot as plt
 from material import recursos, consejo
 
-#genera un balance de graficas agrupadas de acuerdo a las opciones con su categoria y balance
-def graficas(opciones, nombres_categorias, balances_por_cat):
-    matriz_balance_cat = np.array(balances_por_cat) #se convierte la estructura de los balances en arreglos para indexar por columnas
-    x = np.arange(len(nombres_categorias))
-    ancho = 0.8 / len(opciones)  #reparte el ancho entre el num de opciones
 
-    for i in range(len(opciones)):
-        posicion = x + (i - (len(opciones) - 1) / 2) * ancho
-        plt.bar(posicion, matriz_balance_cat[:, i], width=ancho, label=opciones[i])
-
-    plt.axhline(0, color="black", linewidth=0.8) #linea base en balance 0
-    plt.xticks(x, nombres_categorias, rotation=15)
-    plt.ylabel("Balance promedio (Beneficio - Riesgo)")
-    plt.title("Balance promedio por categoría y opción")
-    plt.legend()
-    plt.tight_layout()
-    plt.show() # muestra la grafica
-    
-#recibe la lista con las opciones evaluadas, lista con los nombres de las 4 categorias, y los balances calculador por categoria
-
-def guardar_resultado(modo, mejor_opcion, puntaje):  #guardan los datos en el archivo de historial_decisiones
-    with open("historial_decisiones.txt", "a") as archivo: #se abre el archivo en modo add para que no se borre lo anterior y a la par cree un archivo
+def guardar_resultado(modo, mejor_opcion, puntaje):  # guardan los datos en el archivo de historial_decisiones
+    with open("historial_decisiones.txt", "a", encoding="utf-8") as archivo:  # abre el archivo en modo append sin borrar lo anterior
         archivo.write(f"Modo: {modo}, mejor opcion: {mejor_opcion}, puntaje: {puntaje:.2f}\n")
 
 
 def evaluar_categorias(opciones, puntajes_beneficio, puntajes_riesgo, categorias):
-#evalua las cayegorias con el promedio de los puntajes de beneficio y riesgo para determinar la mejor opcion
-# antes de evaluar calcula los promedios de riesgo y ebenficio por categorias y columnas
+    # evalúa las categorías con el promedio de los puntajes de beneficio y riesgo para determinar la mejor opción
     balance_total_cat = np.zeros(len(opciones))
-    nombres_categorias = []
-    balances_por_cat = []
 
     for categoria, columnas in categorias.items():
+        # selecciona solo las preguntas de la categoría actual
         prom_beneficio = puntajes_beneficio[:, columnas].mean(axis=1)
         prom_riesgo = puntajes_riesgo[:, columnas].mean(axis=1)
         balance_cat = prom_beneficio - prom_riesgo
-#selecciona solo las preguntas de la categoria avtual
+
         print(f"Evaluacion por categoria: {categoria}")
         for i in range(len(opciones)):
             print(
@@ -47,21 +25,19 @@ def evaluar_categorias(opciones, puntajes_beneficio, puntajes_riesgo, categorias
             )
 
         balance_total_cat = balance_total_cat + balance_cat
-        nombres_categorias.append(categoria)
-        balances_por_cat.append(balance_cat)
 
     prom_balance = balance_total_cat / len(categorias)
 
     print("Resultados finales por categoria")
     for i in range(len(opciones)):
         print(f"{opciones[i]} -> Balance promedio: {prom_balance[i]:.2f}")
-#calcula el promedio general y muestra la grafica retornando con el mejor resultado
-    mejor = np.argmax(prom_balance) #busca el balance mas alto
+
+    # calcula el promedio general y retorna la opción con mayor balance
+    mejor = np.argmax(prom_balance)  # busca el balance más alto
     mejor_opcion = opciones[mejor]
     puntaje_mejor = float(prom_balance[mejor])
     print(f"La opción que más conviene es: {mejor_opcion}, por su balance general que es {puntaje_mejor:.2f}")
 
-    graficas(opciones, nombres_categorias, balances_por_cat) 
     return mejor_opcion, puntaje_mejor
 
 
@@ -83,41 +59,43 @@ def operaciones(N):
     categorias = {
         "Tiempo y proyección": [0, 1, 2],
         "Identidad y direccion": [3, 4, 5],
-        "Bienestar y autonomía": [6, 7, 8], #use un diccionario para separar las preguntas como categorias
+        "Bienestar y autonomía": [6, 7, 8],  # diccionario para separar las preguntas como categorías
         "Decisión y resiliencia": [9, 10, 11],
     }
     opciones = []
 
     for i in range(N):
         opcion = input(f"Dame tu opcion num:{i+1}: ").strip()
-        opciones.append(opcion) #guarda las opciones y las agrega a la lista
+        opciones.append(opcion)  # guarda las opciones y las agrega a la lista
 
-    puntajes_beneficio = np.zeros((len(opciones), len(preguntas))) #empieza a crear la matriz vacia
+    puntajes_beneficio = np.zeros((len(opciones), len(preguntas)))  # crea la matriz de beneficio
     for i in range(len(opciones)):
         for j in range(len(preguntas)):
-            print(opciones[i], preguntas[j]) # va guardando los puntajes recorriendo la matriz
-            puntaje = int(input("Dame el puntaje (del 1 al 10) de beneficio que le asignas a esta pregunta"))
-            while puntaje < 1 or puntaje > 10: #se asegura que sea un numero de 1 al 10
+            print(opciones[i], preguntas[j])  # recorre la matriz para guardar los puntajes
+            puntaje = int(input("Dame el puntaje (del 1 al 10) de beneficio que le asignas a esta pregunta: "))
+            while puntaje < 1 or puntaje > 10:  # asegura que sea un número del 1 al 10
                 print("Opcion no valida")
-                puntaje = int(input("Dame el puntaje de nuevo"))
+                puntaje = int(input("Dame el puntaje de nuevo: "))
             puntajes_beneficio[i, j] = puntaje
 
-    puntajes_riesgo = np.zeros((len(opciones), len(preguntas))) #la segunda matriz pero ahora con el riesgo
+    puntajes_riesgo = np.zeros((len(opciones), len(preguntas)))  # crea la matriz de riesgo
     for i in range(len(opciones)):
         for j in range(len(preguntas)):
             print(opciones[i], preguntas[j])
             puntaje = int(input("Dame el puntaje (del 1 al 10) de riesgo que le asignas a esta pregunta: "))
             while puntaje < 1 or puntaje > 10:
                 print("Opcion no valida")
-                puntaje = int(input("Dame el puntaje de nuevo"))
+                puntaje = int(input("Dame el puntaje de nuevo: "))
             puntajes_riesgo[i, j] = puntaje
 
     mejor_opcion, puntaje_mejor = evaluar_categorias(
         opciones, puntajes_beneficio, puntajes_riesgo, categorias
-    ) # se le asignan a las variables el valor que retorna la funcion de evaluar_categorias al final
+    )  # recibe el valor retornado por evaluar_categorias
     guardar_resultado("Detallada por categorias", mejor_opcion, puntaje_mejor)
     print("Resultado guardado en historial_decisiones.txt")
-    return mejor_opcion, puntaje_mejor 
+    return mejor_opcion, puntaje_mejor
+
+
 def leer_historial(nombre_archivo="historial_decisiones.txt"):
     try:
         with open(nombre_archivo, "r", encoding="utf-8") as archivo:
@@ -126,22 +104,27 @@ def leer_historial(nombre_archivo="historial_decisiones.txt"):
     except FileNotFoundError:
         return []
 
+
 def main():
     print("Bienvenido al programa para toma correcta de deciones")
     print("Que quieres hacer hoy?")
     ejecutando = True
 
     while ejecutando:
-        hacer_hoy = int(input("Selecciona 1 si quieres acceder a los recursos psicologicos, 2 si quieres ayuda para tomar una decision, 3 galleta de la fortuna, 4 si quieres leer los registros, 5 si quieres salir: "))
+        hacer_hoy = int(
+            input(
+                "Selecciona 1 si quieres acceder a los recursos psicologicos, 2 si quieres ayuda para tomar una decision, "
+                "3 galleta de la fortuna, 4 si quieres leer los registros, 5 si quieres salir: "
+            )
+        )
         if hacer_hoy <= 5 and hacer_hoy > 0:
             match hacer_hoy:
                 case 1:
                     lista = recursos()
                     for indice, item in enumerate(lista, start=1):
                         print(f"{indice}. {item}")
-
                 case 2:
-                    N = int(input("Cuantas opciones quieres evluar: "))
+                    N = int(input("Cuantas opciones quieres evluar: ")).isdigit()
                     operaciones(N)
                 case 3:
                     texto_consejo = consejo()
@@ -156,13 +139,10 @@ def main():
                             print(f"{num}. {registro}")
                 case 5:
                     ejecutando = False
-      
-                            
         else:
             print("valor no valido")
 
 
 main()
-     
     
     
