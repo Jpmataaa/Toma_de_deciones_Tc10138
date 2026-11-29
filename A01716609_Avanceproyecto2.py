@@ -1,124 +1,166 @@
-import random
-#https://github.com/juanmatap12-glitch/Take-of-decisions.git
-def operaciones(opcion_1, opcion_2): #En esta funcion se sumaron todos los valores que se le asignan a la variable de la opcion 1
-    preguntas = [
-    "Impacto a corto plazo: ¿Qué nivel de tranquilidad inmediata te dará elegir esta opción en los próximos 10 días?",
-    "Impacto a mediano plazo: ¿Qué tanto bienestar general te aportará en los próximos 10 meses?",
-    "Impacto a largo plazo: ¿Qué tan orgulloso te sentirás de haber tomado esta decisión dentro de 10 años?",
-    "Autenticidad: ¿Qué tanto se alinea este camino con tus valores principales y quien realmente eres?",
-    "Crecimiento: ¿Qué tanto esta elección está impulsada por el deseo de crecer, en lugar del miedo a equivocarte?",
-    "Minimización de arrepentimiento: Si el escenario ideal no se cumple, ¿qué tan en paz estarás sabiendo que al menos lo intentaste?",
-    "Energía mental: ¿Cuánta energía vital y motivación genuina te aportará (en lugar de provocarte desgaste)?",
-    "Autonomía: ¿Qué tanto control mantienes sobre tu propia vida, tiempo e independencia si eliges esto?",
-    "Entorno social: ¿Qué tan positivo será el efecto de esta decisión en las relaciones que más te importan?",
-    "Intuición pura: Si lanzaras una moneda y el resultado te obligara a tomar esta opción, ¿cuánto alivio sentirías en ese primer segundo?",
-    "Costo de oportunidad: Al renunciar a las demás alternativas por tomar esta, ¿qué tanta tranquilidad sientes con lo que dejas ir?",
-    "Resiliencia: Si las cosas se complican, ¿qué tanta voluntad y capacidad sientes que tienes para enfrentar los obstáculos exclusivos de esta opción?"
-]
-    beneficio_1 = []
-    riesgo_1 = []
-    beneficio_2 = []
-    riesgo_2 = []
-    print(f"Califica las preguntas de acuerdo a {opcion_1} ")
-    for pregunta in preguntas:
-        print(pregunta)
-        puntaje = int(input("Dame el puntaje de beneficio"))
-        riesgo = 10 - puntaje
-        beneficio_1.append(puntaje)
-        riesgo_1.append(riesgo)
-    exito_1 = int(input("Del 1 al 100, ¿qué porcentaje de probabilidad crees que hay de que esta opción salga exactamente como quieres?")) / 100
-    fracaso_1 = 1.0 - exito_1
-    print(f"Ahora califica las preguntas de acuerdo a {opcion_2} ")    
-    for pregunta in preguntas:
-        print(pregunta)
-        puntaje = int(input("Dame el puntaje de beneficio"))
-        riesgo = 10 - puntaje
-        beneficio_2.append(puntaje)
-        riesgo_2.append(beneficio)
-    exito_2 = int(input("Del 1 al 100, ¿qué porcentaje de probabilidad crees que hay de que esta opción salga exactamente como quieres?")) / 100
-    fracaso_2 = 1.0 - exito_2
-    total_beneficio1 = sum(beneficio_1)
-    total_beneficio2 = sum(beneficio_2)
-    total_riesgo1 = sum(riesgo_1)
-    total_riesgo2 = sum(riesgo_2)
-    
-    valor_esperado_1 = (total_beneficio1 * exito_1) - (total_riesgo1 * fracaso_1)
-    valor_esperado_2 = (total_beneficio2 * exito_2) - (total_riesgo2 * fracaso_2)
-    
-    print("RESULTADOS")
-    if valor_esperado_1 > valor_esperado_2:
-        print(f"TU OPCION MAS VIABLE ES {opcion_1}, con la probabilidad de: ", valor_esperado_1)
-    elif valor_esperado_1 < valor_esperado_2:
-        print(f"TU OPCION MAS VIABLE ES {opcion_2}, con la probabilidad de: ", valor_esperado_2)
-    else:
-        print("Las probabilidades son iguales")
-        
-    
-    
-    
-    
-def recursos():# aqui inclui algunos recursos psicologicos gratuitos
-    recursos = ["Instituto para Prevenir Conductas de Riesgo: 070 / 442-238-7770", "auxiliospsicologicos.municipiodequeretaro.gob.mx, DIF Estatal Querétaro: 442-238-5000", "Consejo Estatal Contra las Adicciones (CECA): 442-212-0408", "Instituto Queretano de las Mujeres: 442-215-3404, Línea de la Vida: 800-911-2000", "Secretaría de la Juventud (SEJUVE): 442-144-3740"]
-    for resource in recursos:
-        print(resource)
+import numpy as np
+import matplotlib.pyplot as plt
+from material import recursos, consejo
 
-def consejo():#aqui inclui una serie de consejos y use el random para que sea como un consejo de la galleta de fortuna
-    
-    consejos = [
-        "El tiempo es un río veloz; espera a que las aguas se calmen 24 horas antes de tomar el timón.",
-        "Aquel que no plasma sus pensamientos en papel, deja sus sueños a la deriva del viento.",
-        "Mira a través del velo del tiempo: ¿qué eco dejará esta elección en 10 minutos, 10 meses y 10 años?",
-        "La montaña más alta no se escala de un salto, sino paso a paso sobre las piedras del presente.",
-        "No te confundas con los susurros de lo urgente; escucha solo la voz de lo verdaderamente importante.",
-        "Abre espacio a lo inesperado; hasta el mapa más antiguo debe dejar margen para las sombras de la duda.",
-        "Antes de iniciar la travesía, define con claridad cuál es el puerto que marcara el final del viaje.",
-        "No entregues todo tu fuego a una sola chispa; prueba la llama en pequeño antes de encender el faro.",
-        "Cuestiona las ilusiones de tu mente; asegúrate de caminar sobre tierra firme y no sobre espejismos.",
-        "Saber cerrar la puerta a lo innecesario es el único modo de proteger la luz de tu destino.",
-        "El búho ve lo que la noche oculta; busca la mirada de una alma neutral para revelar tus puntos ciegos.",
-        "Lo que no se contempla con paciencia y medida, se disuelve en el caos del olvido.",
-        "Crea tus propios rituales; lo que se vuelve constante transforma la energía del esfuerzo en fluidez.",
-        "No intentes gobernar las tormentas del mundo; domina únicamente las velas de tu propia embarcación.",
-        "Toda elección es un sacrificio silencioso; acepta lo que dejas ir para abrazar lo que eliges.",
-        "La gota de agua no rompe la piedra por su fuerza, sino por su constante perseverancia.",
-        "Evita la parálisis del abismo; poner límites a la duda es el primer paso para manifestar la acción.",
-        "Escribe la historia de tus decisiones; el pasado es el libro de sombras que ilumina el futuro.",
-        "El espíritu agotado solo produce espejismos; descansa la mente antes de consultar la encrucijada.",
-        "El camino no es de piedra fija, se moldea con cada paso; adapta tus velas según el viento cambie."
+
+def graficas(opciones, nombres_categorias, balances_por_cat):
+    matriz_balance_cat = np.array(balances_por_cat)
+    x = np.arange(len(nombres_categorias))
+    ancho = 0.8 / len(opciones)
+
+    for i in range(len(opciones)):
+        posicion = x + (i - (len(opciones) - 1) / 2) * ancho
+        plt.bar(posicion, matriz_balance_cat[:, i], width=ancho, label=opciones[i])
+
+    plt.axhline(0, color="black", linewidth=0.8)
+    plt.xticks(x, nombres_categorias, rotation=15)
+    plt.ylabel("Balance promedio (Beneficio - Riesgo)")
+    plt.title("Balance promedio por categoría y opción")
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+
+def guardar_resultado(modo, mejor_opcion, puntaje):
+    with open("historial_decisiones.txt", "a") as archivo:
+        archivo.write(f"Modo: {modo}, mejor opcion: {mejor_opcion}, puntaje: {puntaje:.2f}\n")
+
+
+def evaluar_categorias(opciones, puntajes_beneficio, puntajes_riesgo, categorias):
+    balance_total_cat = np.zeros(len(opciones))
+    nombres_categorias = []
+    balances_por_cat = []
+
+    for categoria, columnas in categorias.items():
+        prom_beneficio = puntajes_beneficio[:, columnas].mean(axis=1)
+        prom_riesgo = puntajes_riesgo[:, columnas].mean(axis=1)
+        balance_cat = prom_beneficio - prom_riesgo
+
+        print(f"Evaluacion por categoria: {categoria}")
+        for i in range(len(opciones)):
+            print(
+                f"{opciones[i]}: Beneficio: {prom_beneficio[i]:.2f}, "
+                f"Riesgo: {prom_riesgo[i]:.2f}, Balance: {balance_cat[i]:.2f}"
+            )
+
+        balance_total_cat = balance_total_cat + balance_cat
+        nombres_categorias.append(categoria)
+        balances_por_cat.append(balance_cat)
+
+    prom_balance = balance_total_cat / len(categorias)
+
+    print("Resultados finales por categoria")
+    for i in range(len(opciones)):
+        print(f"{opciones[i]} -> Balance promedio: {prom_balance[i]:.2f}")
+
+    mejor = np.argmax(prom_balance)
+    mejor_opcion = opciones[mejor]
+    puntaje_mejor = float(prom_balance[mejor])
+    print(f"La opción que más conviene es: {mejor_opcion}, por su balance general que es {puntaje_mejor:.2f}")
+
+    graficas(opciones, nombres_categorias, balances_por_cat)
+    return mejor_opcion, puntaje_mejor
+
+
+def operaciones(N):
+    preguntas = [
+        "¿Qué tanto cambiará mi día a día en los próximos 10 días con esta decisión?",
+        "¿Qué tan claro y positivo se verá este paso en 10 meses si sigo adelante?",
+        "¿Qué tanta importancia conservará esto en mi vida dentro de 10 años?",
+        "¿Qué tanto refleja esta opción quién soy y lo que quiero de verdad?",
+        "¿Qué tanto me hará aprender y avanzar este camino?",
+        "¿Qué tanto me pesaría no haberlo intentado si decido no hacerlo?",
+        "¿Qué tanta calma y claridad mental me dará esta opción?",
+        "¿Qué tanta libertad y control sobre mi tiempo conservaré o ganaré?",
+        "¿Qué tan favorable es el impacto de esto en mis relaciones cercanas?",
+        "¿Qué tan fuerte y clara es mi corazonada inicial a favor de esto?",
+        "¿Qué tan aceptable es lo que dejo de hacer al elegir esto?",
+        "¿Qué tan fácil me recuperaré si esta decisión sale mal?",
     ]
-    
-    revelacion = random.choice(consejos)
-    print("Tu consejo es", revelacion)
-    
+    categorias = {
+        "Tiempo y proyección": [0, 1, 2],
+        "Identidad y direccion": [3, 4, 5],
+        "Bienestar y autonomía": [6, 7, 8],
+        "Decisión y resiliencia": [9, 10, 11],
+    }
+    opciones = []
+
+    for i in range(N):
+        opcion = input(f"Dame tu opcion num:{i+1}").strip()
+        opciones.append(opcion)
+
+    puntajes_beneficio = np.zeros((len(opciones), len(preguntas)))
+    for i in range(len(opciones)):
+        for j in range(len(preguntas)):
+            print(opciones[i], preguntas[j])
+            puntaje = int(input("Dame el puntaje (del 1 al 10) de beneficio que le asignas a esta pregunta"))
+            while puntaje < 1 or puntaje > 10:
+                print("Opcion no valida")
+                puntaje = int(input("Dame el puntaje de nuevo"))
+            puntajes_beneficio[i, j] = puntaje
+
+    puntajes_riesgo = np.zeros((len(opciones), len(preguntas)))
+    for i in range(len(opciones)):
+        for j in range(len(preguntas)):
+            print(opciones[i], preguntas[j])
+            puntaje = int(input("Dame el puntaje (del 1 al 10) de riesgo que le asignas a esta pregunta"))
+            while puntaje < 1 or puntaje > 10:
+                print("Opcion no valida")
+                puntaje = int(input("Dame el puntaje de nuevo"))
+            puntajes_riesgo[i, j] = puntaje
+
+    mejor_opcion, puntaje_mejor = evaluar_categorias(
+        opciones, puntajes_beneficio, puntajes_riesgo, categorias
+    )
+    guardar_resultado("Detallada por categorias", mejor_opcion, puntaje_mejor)
+    print("Resultado guardado en historial_decisiones.txt")
+    return mejor_opcion, puntaje_mejor
+def leer_historial(nombre_archivo="historial_decisiones.txt"):
+    try:
+        with open(nombre_archivo, "r", encoding="utf-8") as archivo:
+            lineas = [linea.strip() for linea in archivo if linea.strip()]
+        return lineas
+    except FileNotFoundError:
+        return []
+
 def main():
     print("Bienvenido al programa para toma correcta de deciones")
     print("Que quieres hacer hoy?")
     ejecutando = True
 
-    while ejecutando: #aqui use un while que me sugirio mi hermano
-        hacer_hoy = int(input("Selecciona 1 si quieres acceder a los recursos psicologicos, 2 si quieres ayuda para tomar una decision, 3 galleta de la fortuna, 4 si quieres salir"))
-        if hacer_hoy <= 4:
+    while ejecutando:
+        hacer_hoy = int(input("Selecciona 1 si quieres acceder a los recursos psicologicos, 2 si quieres ayuda para tomar una decision, 3 galleta de la fortuna, 4 si quieres leer los registros, 5 si quieres salir"))
+        if hacer_hoy <= 5 and hacer_hoy > 0:
             match hacer_hoy:
-                
                 case 1:
-                    recursos()
+                    lista = recursos()
+                    for indice, item in enumerate(lista, start=1):
+                        print(f"{indice}. {item}")
+
                 case 2:
-                    # aqui comenze con el programa principal que es la ayuda para tomar decisiones 
-                    desicion = (input("¿Cual es la decision que debes tomar"))
-                    opcion_1 = (input("Dame tu primera opcion"))
-                    opcion_2 = (input("Dame tu segunda opcion"))
-                    print("Iniciando serie de preguntas")
-                    print("A cada pregunta asignale un valor del 1 al 10 de acuerdo al beneficio que te traiga") #aqui quiero ir dando preguntas y que el puntaje se le sume al buntaje de beneficio
-                    operaciones(opcion_1, opcion_2)
-        
+                    N = int(input("Cuantas opciones quieres evluar"))
+                    operaciones(N)
                 case 3:
-                    consejo()
+                    texto_consejo = consejo()
+                    print("Tu consejo es", texto_consejo)
                 case 4:
-                    ejecutando = False
+                    registros = leer_historial()
+                    if len(registros) == 0:
+                        print("Aun no hay registros guardados en historial_decisiones.txt.")
+                    else:
+                        print("Historial de decisiones")
+                        for num, registro in enumerate(registros, start=1):
+                            print(f"{num}. {registro}")
+                case 5:
+                    ejectuando = False
+      
+                            
         else:
             print("valor no valido")
+
+
+main()
     
      
     
     
-main()
