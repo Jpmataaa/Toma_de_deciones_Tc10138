@@ -128,7 +128,7 @@ def main():
                     if (entrada) >= 2:
                         operaciones(int(entrada))
                     else:
-                        print("Debes escribir un número entero de 2 o más")
+                        print("Debes escribir un número de 2 o más")
                 case 3:
                     texto_consejo = consejo()
                     print("Tu consejo es", texto_consejo)
