@@ -124,8 +124,11 @@ def main():
                     for indice, item in enumerate(lista, start=1):
                         print(f"{indice}. {item}")
                 case 2:
-                    N = int(input("Cuantas opciones quieres evluar: ")).isdigit()
-                    operaciones(N)
+                    entrada = input("Cuantas opciones quieres evaluar: ")
+                    if entrada.isdigit() and int(entrada) >= 2:
+                        operaciones(int(entrada))
+                    else:
+                        print("Debes escribir un número entero de 2 o más")
                 case 3:
                     texto_consejo = consejo()
                     print("Tu consejo es", texto_consejo)
